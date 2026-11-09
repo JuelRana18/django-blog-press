@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="container">
+  <section class="hero-area">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="section-kicker mb-2">Top story · National</div>
+        <img class="hero-img" src="{% static './images/cover.jpg' %}" alt="Government building with national flags">
+        <div class="hero-copy">
+          <h1 class="hero-title"><a href="#">A new chapter begins: Leaders set out priorities for the road ahead</a>
+          </h1>
+          <p class="summary mt-3">A fresh set of policy discussions is putting public services, economic opportunity
+            and long-term planning at the centre of the national conversation.</p>
+          <div class="byline">By Chronicle News Desk &nbsp;·&nbsp; 15 minutes ago &nbsp;·&nbsp; 5 min read</div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="section-heading mt-0">
+          <h2>Editor's Picks</h2>
+        </div>
+        <article class="side-story">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=400&q=80"
+            alt="Modern office interior">
+          <div>
+            <div class="section-kicker">Business</div>
+            <h3><a href="#">The changing shape of work in a digital-first economy</a></h3>
+            <div class="byline">Today · 4 min read</div>
+          </div>
+        </article>
+        <article class="side-story">
+          <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=400&q=80"
+            alt="Students studying together">
+          <div>
+            <div class="section-kicker">Education</div>
+            <h3><a href="#">What students need from tomorrow's classrooms</a></h3>
+            <div class="byline">Today · 3 min read</div>
+          </div>
+        </article>
+        <article class="side-story">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80"
+            alt="Person working on laptop">
+          <div>
+            <div class="section-kicker">Technology</div>
+            <h3><a href="#">The ideas shaping the next wave of innovation</a></h3>
+            <div class="byline">Yesterday · 6 min read</div>
+          </div>
+        </article>
+        <div class="ad-box mt-3">Advertisement</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="national">
+    <div class="section-heading">
+      <h2>Latest News</h2><a href="#">View all news →</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=80"
+            alt="City skyline">
+          <div class="card-body">
+            <div class="category-label">National</div>
+            <h3><a href="#">Cities look to smarter planning as communities continue to grow</a></h3>
+            <p>Urban planners are exploring practical ways to make neighbourhoods more connected, liveable and
+              resilient.</p>
+            <div class="byline">By Staff Reporter · 30 min ago</div>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+            alt="People working around a table">
+          <div class="card-body">
+            <div class="category-label">Business</div>
+            <h3><a href="#">Small businesses embrace new opportunities in a changing market</a></h3>
+            <p>Entrepreneurs say adaptability, customer trust and digital tools are key to sustainable growth.</p>
+            <div class="byline">By Business Desk · 1 hour ago</div>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80"
+            alt="Football stadium">
+          <div class="card-body">
+            <div class="category-label">Sports</div>
+            <h3><a href="#">A season of surprises keeps fans guessing until the final whistle</a></h3>
+            <p>With the competition tightening, every match is becoming more important than the last.</p>
+            <div class="byline">By Sports Desk · 2 hours ago</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4 mt-2">
+    <div class="col-lg-8">
+      <div class="section-heading" id="world">
+        <h2>World</h2><a href="#">More world news →</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <article class="news-card"><img
+              src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80"
+              alt="New York city at dusk">
+            <div class="card-body">
+              <div class="category-label">World</div>
+              <h3><a href="#">Global cities rethink transport for a more sustainable future</a></h3>
+              <div class="byline">Yesterday · 5 min read</div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6">
+          <article class="news-card"><img
+              src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80"
+              alt="Mountain lake landscape">
+            <div class="card-body">
+              <div class="category-label">Environment</div>
+              <h3><a href="#">Communities put local action at the heart of climate solutions</a></h3>
+              <div class="byline">Yesterday · 4 min read</div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="section-heading mt-4" id="entertainment">
+        <h2>Culture & Entertainment</h2><a href="#">Explore culture →</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <article class="news-card"><img
+              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80"
+              alt="Singer performing on stage">
+            <div class="card-body">
+              <div class="category-label">Entertainment</div>
+              <h3><a href="#">The live music scene finding new ways to connect with audiences</a></h3>
+              <div class="byline">2 days ago · 3 min read</div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6">
+          <article class="news-card"><img
+              src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80"
+              alt="Artist painting on canvas">
+            <div class="card-body">
+              <div class="category-label">Arts</div>
+              <h3><a href="#">Meet the creators bringing fresh perspectives to the gallery</a></h3>
+              <div class="byline">2 days ago · 4 min read</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <aside class="col-lg-4">
+      <div class="section-heading" id="opinion">
+        <h2>Most Read</h2>
+      </div>
+      <div class="numbered-story">
+        <div class="number">01</div>
+        <h3><a href="#">Five stories that explain the issues shaping this week</a></h3>
+      </div>
+      <div class="numbered-story">
+        <div class="number">02</div>
+        <h3><a href="#">Why local communities are rethinking public spaces</a></h3>
+      </div>
+      <div class="numbered-story">
+        <div class="number">03</div>
+        <h3><a href="#">The essential guide to making sense of the latest tech</a></h3>
+      </div>
+      <div class="numbered-story">
+        <div class="number">04</div>
+        <h3><a href="#">Young athletes making their mark on the big stage</a></h3>
+      </div>
+      <div class="ad-box my-4" style="min-height:250px">Advertisement</div>
+      <div class="newsletter">
+        <div class="section-kicker mb-2">The Daily Brief</div>
+        <h2>News worth knowing, delivered.</h2>
+        <p>Get the day's top stories and essential perspectives in your inbox.</p>
+        <form id="newsletter-form" action="#" method="get">
+          <label class="visually-hidden" for="email">Email address</label>
+          <input class="form-control mb-2" id="email" type="email" placeholder="Your email address">
+          <button class="btn btn-danger w-100" type="submit">Sign me up</button>
+          <p id="newsletter-message" class="small mt-2 mb-0" aria-live="polite"></p>
+        </form>
+        <small class="d-block mt-2 text-secondary">Demo form — connect a newsletter service to collect
+          subscriptions.</small>
+      </div>
+    </aside>
+  </section>
+
+  <section id="technology">
+    <div class="section-heading">
+      <h2>Technology</h2><a href="#">More technology →</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="news-card"><img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+            alt="Computer circuit board">
+          <div class="card-body">
+            <div class="category-label">Technology</div>
+            <h3><a href="#">Inside the ideas driving a new generation of digital tools</a></h3>
+            <div class="byline">3 hours ago · 4 min read</div>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="news-card"><img
+            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80"
+            alt="Humanoid robot">
+          <div class="card-body">
+            <div class="category-label">Innovation</div>
+            <h3><a href="#">How robotics could change the way people work and live</a></h3>
+            <div class="byline">Today · 6 min read</div>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="news-card"><img
+            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+            alt="Digital globe visualization">
+          <div class="card-body">
+            <div class="category-label">Digital Life</div>
+            <h3><a href="#">Building a safer and more inclusive online world</a></h3>
+            <div class="byline">Today · 5 min read</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+</div>
+<script src="{% static 'script.js' %}"></script>
+</body>
+
+</html>
+
+{% endblock %}
