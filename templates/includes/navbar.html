@@ -24,14 +24,8 @@
 
   <div class="nav-wrap">
     <nav class="main-nav container" aria-label="Main navigation">
-      <a class="active" href="#">Home</a>
-      <a href="#national">National</a>
-      <a href="#world">World</a>
-      <a href="#politics">Politics</a>
-      <a href="#business">Business</a>
-      <a href="#sports">Sports</a>
-      <a href="#entertainment">Entertainment</a>
-      <a href="#technology">Technology</a>
-      <a href="#opinion">Opinion</a>
+      {% for category in categories %}
+      <a href="#">{{category.category_name}}</a>
+      {% endfor %}
     </nav>
   </div>
