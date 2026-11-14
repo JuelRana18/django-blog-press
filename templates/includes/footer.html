@@ -1,15 +1,20 @@
 <footer class="footer">
   <div class="container">
     <div class="row gy-3 align-items-center">
-      <div class="col-md-5">
-        <div class="footer-brand">THE DAILY CHRONICLE</div><small>Independent journalism. Clear
+      <div class="col-md-4">
+        <div class="footer-brand text-danger"><a href="{% url 'home' %}">THE DAILY PRESS</a></div><small>Independent
+          journalism.
+          Clear
           perspectives.</small>
       </div>
-      <div class="col-md-7 text-md-end footer-links"><a href="#national">National</a><a href="#world">World</a><a
-          href="#business">Business</a><a href="#sports">Sports</a><a href="#opinion">Opinion</a><a href="#">Contact</a>
+      <div class="col-md-8 text-md-end footer-links">
+        {% for category in categories %}
+        <a href="{% url 'posts_by_category' category.id %}">{{ category.category_name }}</a>
+        {% endfor %}
       </div>
     </div>
-    <hr class="border-secondary my-4">
-    <small>© 2026 The Daily Chronicle. All rights reserved. This is a sample newspaper website template.</small>
+    <hr class="border-secondary my-4 ">
+    <div class="container d-flex justify-content-center"><small class="text-center">© 2026 The Daily Press. All rights
+        reserved. Developed by <a href="#" class="text-danger">Juel Rana</a></small></div>
   </div>
 </footer>

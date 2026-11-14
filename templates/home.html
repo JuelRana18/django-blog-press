@@ -5,48 +5,39 @@
 <main class="container">
   <section class="hero-area">
     <div class="row g-4">
+      {% for Fpost in featured_posts %}
+      {% if forloop.first %}
       <div class="col-lg-8">
-        <div class="section-kicker mb-2">Top story · National</div>
-        <img class="hero-img" src="{% static './images/cover.jpg' %}" alt="Government building with national flags">
+        <div class="section-kicker mb-2">Top story · {{Fpost.category}}</div>
+        <img class="hero-img" src="{{ Fpost.featured_image.url }}" alt="{{Fpost.title}}">
         <div class="hero-copy">
-          <h1 class="hero-title"><a href="#">A new chapter begins: Leaders set out priorities for the road ahead</a>
+          <h1 class="hero-title"><a href="#">{{ Fpost.title }}</a>
           </h1>
-          <p class="summary mt-3">A fresh set of policy discussions is putting public services, economic opportunity
-            and long-term planning at the centre of the national conversation.</p>
-          <div class="byline">By Chronicle News Desk &nbsp;·&nbsp; 15 minutes ago &nbsp;·&nbsp; 5 min read</div>
+          <p class="summary mt-3">{{ Fpost.blog_body | truncatewords:50 }}</p>
+          <div class="byline">By {{ Fpost.author }} &nbsp;·&nbsp; {{ Fpost.created_at | timesince }} ago &nbsp;·&nbsp;
+            {{ Fpost.read_time }} minutes read.
+          </div>
         </div>
       </div>
+      {% endif %}
+      {% endfor %}
       <div class="col-lg-4">
         <div class="section-heading mt-0">
-          <h2>Editor's Picks</h2>
+          <h2>Featured posts</h2>
         </div>
+        {% for allFpost in featured_posts %}
+        {% if not forloop.first %}
         <article class="side-story">
-          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=400&q=80"
-            alt="Modern office interior">
+          <img src="{{ allFpost.featured_image.url }}" alt="{{ allFpost.title }}">
           <div>
-            <div class="section-kicker">Business</div>
-            <h3><a href="#">The changing shape of work in a digital-first economy</a></h3>
-            <div class="byline">Today · 4 min read</div>
+            <div class="section-kicker">{{ allFpost.category}}</div>
+            <h3><a href="#">{{ allFpost.title }}</a></h3>
+            <p class="summary mt-3">{{ allFpost.blog_body | truncatewords:10 }}</p>
+            <div class="byline"> {{allFpost.created_at | timesince}} ago · {{ allFpost.read_time }} minutes read.</div>
           </div>
         </article>
-        <article class="side-story">
-          <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=400&q=80"
-            alt="Students studying together">
-          <div>
-            <div class="section-kicker">Education</div>
-            <h3><a href="#">What students need from tomorrow's classrooms</a></h3>
-            <div class="byline">Today · 3 min read</div>
-          </div>
-        </article>
-        <article class="side-story">
-          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80"
-            alt="Person working on laptop">
-          <div>
-            <div class="section-kicker">Technology</div>
-            <h3><a href="#">The ideas shaping the next wave of innovation</a></h3>
-            <div class="byline">Yesterday · 6 min read</div>
-          </div>
-        </article>
+        {% endif %}
+        {% endfor %}
         <div class="ad-box mt-3">Advertisement</div>
       </div>
     </div>
@@ -57,43 +48,19 @@
       <h2>Latest News</h2><a href="#">View all news →</a>
     </div>
     <div class="row g-4">
+      {% for post in posts %}
       <div class="col-md-4">
         <article class="news-card">
-          <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=800&q=80"
-            alt="City skyline">
+          <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
           <div class="card-body">
-            <div class="category-label">National</div>
-            <h3><a href="#">Cities look to smarter planning as communities continue to grow</a></h3>
-            <p>Urban planners are exploring practical ways to make neighbourhoods more connected, liveable and
-              resilient.</p>
-            <div class="byline">By Staff Reporter · 30 min ago</div>
+            <div class="category-label">{{ post.category }}</div>
+            <h3><a href="#">{{ post.title }}</a></h3>
+            <p>{{ post.blog_body | truncatewords:30 }}</p>
+            <div class="byline">By {{ post.created_at | timesince}} ago · {{ post.read_time }} minutes read.</div>
           </div>
         </article>
       </div>
-      <div class="col-md-4">
-        <article class="news-card">
-          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
-            alt="People working around a table">
-          <div class="card-body">
-            <div class="category-label">Business</div>
-            <h3><a href="#">Small businesses embrace new opportunities in a changing market</a></h3>
-            <p>Entrepreneurs say adaptability, customer trust and digital tools are key to sustainable growth.</p>
-            <div class="byline">By Business Desk · 1 hour ago</div>
-          </div>
-        </article>
-      </div>
-      <div class="col-md-4">
-        <article class="news-card">
-          <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80"
-            alt="Football stadium">
-          <div class="card-body">
-            <div class="category-label">Sports</div>
-            <h3><a href="#">A season of surprises keeps fans guessing until the final whistle</a></h3>
-            <p>With the competition tightening, every match is becoming more important than the last.</p>
-            <div class="byline">By Sports Desk · 2 hours ago</div>
-          </div>
-        </article>
-      </div>
+      {% endfor %}
     </div>
   </section>
 

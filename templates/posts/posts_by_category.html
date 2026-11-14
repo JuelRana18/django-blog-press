@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+  <!-- ক্যাটাগরি হেডার -->
+
+
+  <!-- পোস্টের গ্রিড লেআউট -->
+  <div class="row">
+    {% if postsBc %}
+    {% for post in postsBc %}
+    <div class="border-bottom pb-2 mb-4">
+      <h3 class="text-uppercase text-danger fw-bold">Category - <a class="text-dark" href="#">{{ post.category }}</a>
+      </h3>
+    </div>
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100 shadow-sm border-0">
+        <!-- পোস্টের ছবি (যদি থাকে) -->
+        {% if post.featured_image.url %}
+        <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}"
+          style="height: 200px; object-fit: cover;">
+        {% endif %}
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">
+            <a href="#" class="text-decoration-none text-dark fw-bold">{{ post.title }}</a>
+          </h5>
+          <p class="text-muted small mb-2">
+            {{ post.created_at|timesince }} ago | by {{ post.author }}
+          </p>
+          <p class="card-text text-secondary">
+            {{ post.short_description|truncatewords:20 }}
+          </p>
+          <div class="mt-auto">
+            <a href="#" class="btn btn-sm btn-warning fw-semibold">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <!-- কোনো পোস্ট না থাকলে এই মেসেজ দেখাবে -->
+    <div class="col-12">
+      <div class="alert alert-info text-center" role="alert">
+        <h4>Post does not found</h4>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
