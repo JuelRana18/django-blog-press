@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<!-- Single Blog Post Section with Sidebar -->
+<div class="container my-5">
+  <div class="row g-5">
+
+    <!-- Left Column: Main Blog Content (8 columns) -->
+    <div class="col-lg-8">
+
+      <!-- Breaking News & Category Badges -->
+      <div class="mb-3">
+        {% if blog.is_breaking %}
+        <span class="badge bg-danger text-uppercase me-2">Breaking News</span>
+        {% endif %}
+        <span class="badge bg-primary text-uppercase">{{ blog.category.name }}</span>
+      </div>
+
+      <!-- Blog Title -->
+      <h1 class="fw-bold display-5 mb-3 text-dark">
+        {{ blog.title }}
+      </h1>
+
+      <!-- Short Description / Lead -->
+      <p class="lead text-muted mb-4">
+        {{ blog.short_description }}
+      </p>
+
+      <!-- Author, Date & Read Time Meta Info -->
+      <div class="d-flex flex-wrap align-items-center text-muted border-top border-bottom py-3 mb-4 small">
+        <div class="me-4">
+          <strong>By:</strong> {{ blog.author.get_full_name|default:blog.author.username }}
+        </div>
+        <div class="me-4">
+          <strong>Published:</strong> {{ blog.created_at| timesince }}
+        </div>
+        <div>
+          <span class="badge bg-light text-dark border">
+            ⏱️ {{ blog.read_time }} minutes read
+          </span>
+        </div>
+      </div>
+
+      <!-- Featured Image -->
+      {% if blog.featured_image %}
+      <figure class="figure w-100 mb-4">
+        <img src="{{ blog.featured_image.url }}" class="figure-img img-fluid rounded shadow-sm w-100"
+          alt="{{ blog.title }}" style="max-height: 450px; object-fit: cover;">
+      </figure>
+      {% endif %}
+
+      <!-- Main Blog Body -->
+      <article class="blog-content fs-5 lh-lg text-dark mb-5">
+        {{ blog.blog_body|linebreaks }}
+      </article>
+
+      <!-- Bottom Navigation / Back Button -->
+      <div class="border-top pt-4 d-flex justify-content-between align-items-center">
+        <a href="{% url 'home' %}" class="btn btn-outline-danger">
+          &larr; Back to Home
+        </a>
+        <span class="text-muted small">
+          Last updated: {{ blog.updated_at|date:"M d, Y" }}
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Related Posts Sidebar (4 columns) -->
+    <div class="col-lg-4">
+      <div class="position-sticky" style="top: 2rem;">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-danger text-white fw-bold py-3">
+            Related Posts
+          </div>
+          <div class="card-body">
+
+            {% for post in related_posts %}
+            <div class="d-flex align-items-center {% if not forloop.last %}border-bottom pb-3 mb-3{% endif %}">
+
+              <!-- Thumbnail Image -->
+              {% if post.featured_image %}
+              <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="rounded me-3"
+                style="width: 75px; height: 75px; object-fit: cover;">
+              {% endif %}
+
+              <!-- Post Info -->
+              <div>
+                <h6 class="mb-1 fw-semibold">
+                  <!-- আপনার single blog URL এর নাম অনুযায়ী নিচের url ট্যাগটি পরিবর্তন করবেন -->
+                  <a href="{% url 'blogs' post.slug %}" class="text-decoration-none text-dark">
+                    {{ post.title|truncatewords:8 }}
+                  </a>
+                </h6>
+                <small class="text-muted d-block">
+                  {{ post.created_at|date:"M d, Y" }} • {{ post.read_time }} min read
+                </small>
+              </div>
+            </div>
+            {% empty %}
+            <p class="text-muted small mb-0">No related posts found in this category.</p>
+            {% endfor %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

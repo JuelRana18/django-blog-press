@@ -11,7 +11,7 @@
         <div class="section-kicker mb-2">Top story · {{Fpost.category}}</div>
         <img class="hero-img" src="{{ Fpost.featured_image.url }}" alt="{{Fpost.title}}">
         <div class="hero-copy">
-          <h1 class="hero-title"><a href="#">{{ Fpost.title }}</a>
+          <h1 class="hero-title"><a href="{% url 'blogs' Fpost.slug %}">{{ Fpost.title }}</a>
           </h1>
           <p class="summary mt-3">{{ Fpost.blog_body | truncatewords:50 }}</p>
           <div class="byline">By {{ Fpost.author }} &nbsp;·&nbsp; {{ Fpost.created_at | timesince }} ago &nbsp;·&nbsp;
@@ -31,7 +31,7 @@
           <img src="{{ allFpost.featured_image.url }}" alt="{{ allFpost.title }}">
           <div>
             <div class="section-kicker">{{ allFpost.category}}</div>
-            <h3><a href="#">{{ allFpost.title }}</a></h3>
+            <h3><a href="{% url 'blogs' allFpost.slug %}">{{ allFpost.title }}</a></h3>
             <p class="summary mt-3">{{ allFpost.blog_body | truncatewords:10 }}</p>
             <div class="byline"> {{allFpost.created_at | timesince}} ago · {{ allFpost.read_time }} minutes read.</div>
           </div>
@@ -54,7 +54,7 @@
           <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
           <div class="card-body">
             <div class="category-label">{{ post.category }}</div>
-            <h3><a href="#">{{ post.title }}</a></h3>
+            <h3><a href="{% url 'blogs' post.slug %}">{{ post.title }}</a></h3>
             <p>{{ post.blog_body | truncatewords:30 }}</p>
             <div class="byline">By {{ post.created_at | timesince}} ago · {{ post.read_time }} minutes read.</div>
           </div>

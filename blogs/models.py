@@ -32,7 +32,6 @@ class Blog(models.Model):
     short_description = models.TextField(max_length=500)
     blog_body = models.TextField(max_length=5000)
     featured_image = models.ImageField(upload_to='uploads/%Y/%m/%d')
-    # status = models.CharField( max_length=10, choices=Status.choices, default=Status.DRAFT)
     status = models.CharField(max_length=15, choices=Status.choices, default=Status.DRAFT)
     is_featured = models.BooleanField(default=False)
     is_breaking = models.BooleanField(default=False)
@@ -53,5 +52,31 @@ class Blog(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class About(models.Model):
+    about_heading = models.CharField(max_length=30)
+    about_body = models.TextField(max_length=300)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name_plural = 'About'
+
+    def __str__(self):
+        return self.about_heading
+
+
+class social_media(models.Model):
+    platform_name = models.CharField(max_length=100)
+    platform_link = models.URLField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name_plural = 'Social Media'
+
+    def __str__(self):
+        return self.platform_name
 
 

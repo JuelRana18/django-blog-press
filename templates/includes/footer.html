@@ -1,20 +1,52 @@
 <footer class="footer">
   <div class="container">
-    <div class="row gy-3 align-items-center">
-      <div class="col-md-4">
-        <div class="footer-brand text-danger"><a href="{% url 'home' %}">THE DAILY PRESS</a></div><small>Independent
-          journalism.
-          Clear
-          perspectives.</small>
+    <div class="row gy-4 align-items-start">
+
+      <!-- ১ম ভাগ: লোগো ও ট্যাগলাইন -->
+      <div class="col-md-3">
+        <div class="footer-brand text-danger">
+          <a href="{% url 'home' %}">THE DAILY PRESS</a>
+        </div>
+        <small class="d-block mt-1">Independent journalism. Clear perspectives.</small>
       </div>
-      <div class="col-md-8 text-md-end footer-links">
-        {% for category in categories %}
-        <a href="{% url 'posts_by_category' category.id %}">{{ category.category_name }}</a>
-        {% endfor %}
+
+      <!--  About Us -->
+
+      <div class="col-md-4">
+        <h6 class="text-danger text-uppercase fw-bold mb-2">{{about.about_heading}}</h6>
+        <p class="small text-secondary mb-0">{{about.about_body}}</p>
+      </div>
+
+      <!--  Social Links -->
+      {% if social_links %}
+      <div class="col-md-2 text-md-start footer-links">
+        <h6 class="text-danger text-uppercase fw-bold mb-2">Follow Us</h6>
+        <div d-flex flex-column gap-2>
+          <div class="d-flex flex-column gap-2">
+            {% for link in social_links %}
+            <a href="{{ link.platform_link }}" target="_blank">{{ link.platform_name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!--  Subscribe -->
+      <div class="col-md-3 text-md-start">
+        <h6 class="text-danger text-uppercase fw-bold mb-3">Subscribe</h6>
+        <form class="d-flex gap-2" action="#">
+          <input type="email" class="form-control form-control-sm" placeholder="Email" aria-label="Email">
+          <button class="btn btn-danger btn-sm" type="submit">Submit</button>
+        </form>
       </div>
     </div>
-    <hr class="border-secondary my-4 ">
-    <div class="container d-flex justify-content-center"><small class="text-center">© 2026 The Daily Press. All rights
-        reserved. Developed by <a href="#" class="text-danger">Juel Rana</a></small></div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="container d-flex justify-content-center">
+      <small class="text-center">
+        © 2026 The Daily Press. All rights reserved. Developed by <a href="#" class="text-danger">Juel Rana</a>
+      </small>
+    </div>
   </div>
 </footer>
