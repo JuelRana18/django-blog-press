@@ -23,10 +23,9 @@
       </h1>
 
       <!-- Short Description / Lead -->
-      <p class="lead text-muted mb-4">
+      <h4 class="lead mb-4">
         {{ blog.short_description }}
-      </p>
-
+      </h4>
       <!-- Author, Date & Read Time Meta Info -->
       <div class="d-flex flex-wrap align-items-center text-muted border-top border-bottom py-3 mb-4 small">
         <div class="me-4">
@@ -72,7 +71,7 @@
       <div class="position-sticky" style="top: 2rem;">
         <div class="card border-0 shadow-sm">
           <div class="card-header bg-danger text-white fw-bold py-3">
-            Related Posts
+            <h6>Related Posts</h6>
           </div>
           <div class="card-body">
 
@@ -105,9 +104,30 @@
           </div>
         </div>
       </div>
+
+
+      <!-- Right Column: Category Sidebar (4 columns) -->
+      <div class="position-sticky" style="top: 2rem;">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-danger text-white fw-bold py-3">
+            <h6>All Categories</h6>
+          </div>
+          <div class="card-body">
+            <div d-flex flex-column gap-2>
+              <div class="d-flex flex-column gap-2">
+                {% for category in categories %}
+                <a href="{% url 'posts_by_category' category.id %}">{{category.category_name}}</a>
+                {% endfor %}
+              </div </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
 </div>
+
+
 
 {% endblock %}
