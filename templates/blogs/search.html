@@ -3,17 +3,13 @@
 
 {% block content %}
 <div class="container my-5">
-  <!-- ক্যাটাগরি হেডার -->
-
-
+  <div class="border-bottom pb-2 mb-4">
+    <h3 class="text-uppercase text-danger fw-bold">Search by word - {{ keyword }}</h3>
+  </div>
   <!-- পোস্টের গ্রিড লেআউট -->
   <div class="row">
     {% if blogs %}
     {% for i in blogs %}
-    <div class="border-bottom pb-2 mb-4">
-      <h3 class="text-uppercase text-danger fw-bold">Category - <a class="text-dark" href="#">{{ i.category }}</a>
-      </h3>
-    </div>
     <div class="col-md-6 col-lg-4 mb-4">
       <div class="card h-100 shadow-sm border-0">
         <!-- পোস্টের ছবি (যদি থাকে) -->

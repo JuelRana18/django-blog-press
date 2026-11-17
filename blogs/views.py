@@ -33,5 +33,6 @@ def search(request):
 
     context = {
         'blogs': blogs,
+        'keyword': keyword,
     }
     return render(request, 'blogs/search.html', context)
