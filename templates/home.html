@@ -14,7 +14,9 @@
           <h1 class="hero-title"><a href="{% url 'blogs' Fpost.slug %}">{{ Fpost.title }}</a>
           </h1>
           <p class="summary mt-3">{{ Fpost.short_description | truncatewords:30 }}</p>
-          <div class="byline">By {{ Fpost.author }} &nbsp;·&nbsp; {{ Fpost.created_at | timesince }} ago &nbsp;·&nbsp;
+          <div class="byline">By <b class="text-danger">{{ Fpost.author }}</b> &nbsp;·&nbsp; {{ Fpost.created_at |
+            timesince }} ago
+            &nbsp;·&nbsp;
             {{ Fpost.read_time }} minutes read.
           </div>
         </div>
@@ -33,7 +35,11 @@
             <div class="section-kicker">{{ allFpost.category}}</div>
             <h3><a href="{% url 'blogs' allFpost.slug %}">{{ allFpost.title }}</a></h3>
             <p class="summary mt-3">{{ allFpost.short_description | truncatewords:10 }}</p>
-            <div class="byline"> {{allFpost.created_at | timesince}} ago · {{ allFpost.read_time }} minutes read.</div>
+            <div class="byline">By <b class="text-danger">{{allFpost.author}}</b> | {{allFpost.created_at | timesince}}
+              ago · {{
+              allFpost.read_time
+              }} minutes read.</div>
+
           </div>
         </article>
         {% endif %}
@@ -55,8 +61,11 @@
           <div class="card-body">
             <div class="category-label">{{ post.category }}</div>
             <h3><a href="{% url 'blogs' post.slug %}">{{ post.title }}</a></h3>
-            <p>{{ post.short_description | truncatewords:20 }}</p>
-            <div class="byline">By {{ post.created_at | timesince}} ago · {{ post.read_time }} minutes read.</div>
+            <p>{{ post.short_description | truncatewords:30 }}</p>
+            <div class="byline">By <b class="text-danger">{{post.author}}</b> | {{ post.created_at | timesince}} ago ·
+              {{ post.read_time }}
+              minutes
+              read.</div>
           </div>
         </article>
       </div>
@@ -70,55 +79,44 @@
         <h2>World</h2><a href="#">More world news →</a>
       </div>
       <div class="row g-4">
+        {% for ep in editor_blogs %}
         <div class="col-md-6">
-          <article class="news-card"><img
-              src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80"
-              alt="New York city at dusk">
+          <article class="news-card"><img src="{{ep.featured_image.url}}" alt="{{ep.title}}">
             <div class="card-body">
-              <div class="category-label">World</div>
-              <h3><a href="#">Global cities rethink transport for a more sustainable future</a></h3>
-              <div class="byline">Yesterday · 5 min read</div>
+              <div class="category-label">{{ep.category}}</div>
+              <h3><a href="{% url 'blogs' ep.slug %}">{{ep.title}}</a></h3>
+              <p>{{ ep.short_description | truncatewords:30 }}</p>
+              <div class="byline">By <b class="text-danger">{{ep.author}}</b> | {{ep.created_at | timesince}} ago ·
+                {{ep.read_time}} minutes
+                read
+              </div>
             </div>
           </article>
         </div>
-        <div class="col-md-6">
-          <article class="news-card"><img
-              src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80"
-              alt="Mountain lake landscape">
-            <div class="card-body">
-              <div class="category-label">Environment</div>
-              <h3><a href="#">Communities put local action at the heart of climate solutions</a></h3>
-              <div class="byline">Yesterday · 4 min read</div>
-            </div>
-          </article>
-        </div>
+        {% endfor %}
       </div>
       <div class="section-heading mt-4" id="entertainment">
-        <h2>Culture & Entertainment</h2><a href="#">Explore culture →</a>
+        <h2>National News</h2><a href="#">Explore National News →</a>
       </div>
       <div class="row g-4">
+        {% if manager_blogs %}
+        {% for mp in manager_blogs %}
         <div class="col-md-6">
-          <article class="news-card"><img
-              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80"
-              alt="Singer performing on stage">
+          <article class="news-card"><img src="{{mp.featured_image.url}}" alt="{{mp.title}}">
             <div class="card-body">
-              <div class="category-label">Entertainment</div>
-              <h3><a href="#">The live music scene finding new ways to connect with audiences</a></h3>
-              <div class="byline">2 days ago · 3 min read</div>
+              <div class="category-label">{{mp.category}}</div>
+              <h3><a href="{% url 'blogs' mp.slug %}">{{mp.title}}</a></h3>
+              <p>{{ mp.short_description | truncatewords:30 }}</p>
+              <div class="byline">By <b class="text-danger">{{mp.author}}</b> | {{mp.created_at | timesince}} ago ·
+                {{mp.read_time}} minutes read
+              </div>
             </div>
           </article>
         </div>
-        <div class="col-md-6">
-          <article class="news-card"><img
-              src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80"
-              alt="Artist painting on canvas">
-            <div class="card-body">
-              <div class="category-label">Arts</div>
-              <h3><a href="#">Meet the creators bringing fresh perspectives to the gallery</a></h3>
-              <div class="byline">2 days ago · 4 min read</div>
-            </div>
-          </article>
-        </div>
+        {% endfor %}
+        {% else %}
+        <p>No posts found in manager_blogs.</p>
+        {% endif %}
       </div>
     </div>
     <aside class="col-lg-4">
@@ -160,42 +158,23 @@
 
   <section id="technology">
     <div class="section-heading">
-      <h2>Technology</h2><a href="#">More technology →</a>
+      <h2>Breaking News</h2><a href="#">More Breaking New →</a>
     </div>
     <div class="row g-4">
+      {% for bn in breakin_news %}
       <div class="col-md-4">
-        <article class="news-card"><img
-            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
-            alt="Computer circuit board">
+        <article class="news-card"><img src="{{ bn.featured_image.url }}" alt="{{ bn.title }}">
           <div class="card-body">
-            <div class="category-label">Technology</div>
-            <h3><a href="#">Inside the ideas driving a new generation of digital tools</a></h3>
-            <div class="byline">3 hours ago · 4 min read</div>
-          </div>
+            <div class="category-label">{{bn.category}}</div>
+            <h3><a href="{% url 'blogs' bn.slug %}">{{ bn.title }}</a></h3>
+            <p>{{ bn.short_description | truncatewords:30 }}</p>
+            <div class="byline">By <b class="text-danger">{{bn.author}}</b> | {{bn.created_at | timesince}} ago ·
+              {{bn.read_time}} minutes read
+            </div>
         </article>
       </div>
-      <div class="col-md-4">
-        <article class="news-card"><img
-            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80"
-            alt="Humanoid robot">
-          <div class="card-body">
-            <div class="category-label">Innovation</div>
-            <h3><a href="#">How robotics could change the way people work and live</a></h3>
-            <div class="byline">Today · 6 min read</div>
-          </div>
-        </article>
-      </div>
-      <div class="col-md-4">
-        <article class="news-card"><img
-            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
-            alt="Digital globe visualization">
-          <div class="card-body">
-            <div class="category-label">Digital Life</div>
-            <h3><a href="#">Building a safer and more inclusive online world</a></h3>
-            <div class="byline">Today · 5 min read</div>
-          </div>
-        </article>
-      </div>
+      {% endfor %}
+
     </div>
   </section>
 </main>

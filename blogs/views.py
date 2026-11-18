@@ -1,12 +1,16 @@
 from django.shortcuts import get_object_or_404, render
 from django.db.models import Q
-from blogs.models import Blog
+from blogs.models import Blog, Category
 
 # Create your views here.
 def posts_by_category(request, category_id):
     postsBc = Blog.objects.filter(status=Blog.Status.PUBLISHED, category=category_id)
+    category = Category.objects.get(pk=category_id)
 
-    context = {'postsBc': postsBc,}
+    context = {
+        'postsBc': postsBc,
+        'category': category,
+        }
 
     return render(request, 'blogs/posts_by_category.html', context)
 

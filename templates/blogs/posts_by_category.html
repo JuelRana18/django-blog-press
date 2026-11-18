@@ -3,17 +3,12 @@
 
 {% block content %}
 <div class="container my-5">
-  <!-- ক্যাটাগরি হেডার -->
-
-
-  <!-- পোস্টের গ্রিড লেআউট -->
+  <div class="border-bottom pb-2 mb-4">
+    <h3 class="text-capitalize text-danger fw-bold">Category Name - <span class="text-dark">{{category}}</span></h3>
+  </div>
   <div class="row">
     {% if postsBc %}
     {% for post in postsBc %}
-    <div class="border-bottom pb-2 mb-4">
-      <h3 class="text-uppercase text-danger fw-bold">Category - <a class="text-dark" href="#">{{ post.category }}</a>
-      </h3>
-    </div>
     <div class="col-md-6 col-lg-4 mb-4">
       <div class="card h-100 shadow-sm border-0">
         <!-- পোস্টের ছবি (যদি থাকে) -->
@@ -42,8 +37,8 @@
     {% else %}
     <!-- কোনো পোস্ট না থাকলে এই মেসেজ দেখাবে -->
     <div class="col-12">
-      <div class="alert alert-info text-center" role="alert">
-        <h4>Post does not found</h4>
+      <div class="alert alert-danger text-center" role="alert">
+        <h4>Your category post does not found.</h4>
       </div>
     </div>
     {% endif %}
