@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row ">
+  <!-- here load user_name.html -->
+  {% include 'dashboards/user_name.html' %}
+
+  <!--left side Sidebar Navigation -->
+  <!-- here load sidebar.html -->
+  {% include 'dashboards/sidebar.html' %}
+
+  <!-- right side -->
+  <div class="col-md-9">
+    <div class="container d-flex justify-content-between bg-light py-2 ">
+      <h2>All Categories</h2>
+      <span><a href="{% url 'add_category' %}" class="btn btn-success">Add New</a></span>
+    </div>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th class="text-danger">No.</th>
+          <th class="text-danger">Category Name</th>
+          <th class="text-danger">Created At</th>
+          <th class="text-danger">Updated At</th>
+          <th class="text-danger">More Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for category in categories %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{category}}</td>
+          <td>{{category.created_at | timesince }}</td>
+          <td>{{category.updated_at | timesince }}</td>
+          <td>
+            <a href=""><i class="fa-solid fa-pen-to-square text-success"></i></a>
+            &nbsp;
+            <a href=""><i class="fa-solid fa-trash text-danger"></i></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

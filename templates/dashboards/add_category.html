@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row ">
+  <!-- here load user_name.html -->
+  {% include 'dashboards/user_name.html' %}
+
+  <!--left side Sidebar Navigation -->
+  <!-- here load sidebar.html -->
+  {% include 'dashboards/sidebar.html' %}
+
+  <!-- right side -->
+  <div class="col-md-9">
+    <div class="text-center bg-light py-2">
+      <h2>Add New Category</h2>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

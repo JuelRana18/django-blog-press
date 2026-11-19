@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row ">
+  <!-- here load user_name.html -->
+  {% include 'dashboards/user_name.html' %}
+
+  <!--left side Sidebar Navigation -->
+  <!-- here load sidebar.html -->
+  {% include 'dashboards/sidebar.html' %}
+
+  <!-- right side -->
+  <div class="col-md-9">
+    <div class="row cotainer mx-auto">
+      <!-- right-left -->
+      <div class="col">
+        <div class="card border-default mb-3">
+          <div class="card-header text-center text-uppercase font-weight-bold">
+            <b>All <span class="text-danger">Categories</span></b>
+          </div>
+          <div class="card-body text-dark">
+            <h6 class="card-title text-center text-danger">{{all_categries}}</>
+          </div>
+        </div>
+      </div>
+      <!-- right-right -->
+      <div class="col">
+        <div class="card border-default mb-3">
+          <div class="card-header text-center text-uppercase font-weight-bold">
+            <b>All <span class="text-danger">Posts</span></b>
+          </div>
+          <div class="card-body text-dark">
+            <h6 class="card-title text-center text-danger">{{all_posts}}</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

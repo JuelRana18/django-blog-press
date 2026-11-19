@@ -1,12 +1,14 @@
 <div class="site-shell ">
   <div class="position-sticky">
-    <div class="container mx-auto topline d-flex justify-content-between">
-      <span>Monday, November 9, 2026</span>
-      <span>Independent journalism. Clear perspectives.</span>
+    <div class="row  mx-auto">
+      <div class="container bg-danger bg-opacity-10 d-flex justify-content-between py-2">
+        <span>Monday, November 9, 2026</span>
+        <span>Independent journalism. Clear perspectives.</span>
+      </div>
     </div>
 
-    <div class="container row mx-auto align-items-center justify-content-between ">
-      <header class="masthead col-md-5">
+    <div class="mx-auto row  align-items-center justify-content-between py-4 ">
+      <header class=" col-md-5">
         <a class="brand" href="{% url 'home' %}">THE DAILY <span>PRESS</span></a>
         <div class="tagline">Truth. Context. Perspective.</div>
       </header>
@@ -23,7 +25,7 @@
         <a href="{% url 'register' %}" class="btn btn-danger"> Register</a>
         <a href="{% url 'login' %}" class="btn btn-success"> Login</a>
         {% else %}
-        <span> Logged in as <b class="text-danger">{{user}}</b></span>
+        <b class="text-danger"><a href="{% url 'dashboards' %}">Dashboard</a></b>
         <span><a href="{% url 'logout' %}"><b>Logout?</b></a></span>
         {% endif %}
       </div>

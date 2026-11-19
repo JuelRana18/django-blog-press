@@ -14,8 +14,8 @@
           <h1 class="hero-title"><a href="{% url 'blogs' Fpost.slug %}">{{ Fpost.title }}</a>
           </h1>
           <p class="summary mt-3">{{ Fpost.short_description | truncatewords:30 }}</p>
-          <div class="byline">By <b class="text-danger">{{ Fpost.author }}</b> &nbsp;·&nbsp; {{ Fpost.created_at |
-            timesince }} ago
+          <div class="byline">By <b class="text-danger">{{ Fpost.author }}</b>
+            &nbsp;·&nbsp; {{ Fpost.created_at | timesince }} ago
             &nbsp;·&nbsp;
             {{ Fpost.read_time }} minutes read.
           </div>
@@ -35,10 +35,9 @@
             <div class="section-kicker">{{ allFpost.category}}</div>
             <h3><a href="{% url 'blogs' allFpost.slug %}">{{ allFpost.title }}</a></h3>
             <p class="summary mt-3">{{ allFpost.short_description | truncatewords:10 }}</p>
-            <div class="byline">By <b class="text-danger">{{allFpost.author}}</b> | {{allFpost.created_at | timesince}}
-              ago · {{
-              allFpost.read_time
-              }} minutes read.</div>
+            <div class="byline">By <b class="text-danger">{{allFpost.author}}</b>
+              | {{allFpost.created_at | timesince}}ago · {{ allFpost.read_time }} minutes read.
+            </div>
 
           </div>
         </article>
