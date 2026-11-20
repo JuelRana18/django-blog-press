@@ -32,9 +32,9 @@
     </div>
 
     <div class="nav-wrap">
-      <nav class="main-nav container" aria-label="Main navigation">
+      <nav class="main-nav container d-flex justify-content-between" aria-label="Main navigation">
         {% for category in categories %}
-        <a href="{% url 'posts_by_category' category.id %}">{{category.category_name}}</a>
+        <a href="{% url 'posts_by_category' category.id %}" class="text-dark">{{category.category_name}}</a>
         {% endfor %}
       </nav>
     </div>
