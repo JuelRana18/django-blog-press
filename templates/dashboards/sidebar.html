@@ -11,7 +11,8 @@
                 class="nav-link text-danger {% if '/dashboards/' == request.path %}text-white bg-danger{% endif %}"><b>Dashboard</b></a>
               <a href="{% url 'categories' %}"
                 class="nav-link text-danger {% if '/categories/' in request.path %}text-white bg-danger{% endif %}"><b>Categories</b></a>
-              <a href="" class="nav-link text-danger "><b>Posts</b></a>
+              <a href="{% url 'posts' %}"
+                class="nav-link text-danger {% if '/posts/' in request.path %}text-white bg-danger{% endif %}"><b>Posts</b></a>
               <a href="{% url 'logout' %}" class="nav-link text-danger "><b>Logout</b></a>
             </div>
 

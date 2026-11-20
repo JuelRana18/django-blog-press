@@ -8,7 +8,7 @@ from django.contrib.auth.forms import AuthenticationForm
 
 
 def home(request):
-    featured_posts = Blog.objects.filter(is_featured=True, status=Blog.Status.PUBLISHED ).order_by('updated_at')
+    featured_posts = Blog.objects.filter(is_featured=True, status=Blog.Status.PUBLISHED ).order_by('updated_at')[:3]
     posts = Blog.objects.filter(is_featured=False, status=Blog.Status.PUBLISHED).order_by('-created_at')[:9]
     editor_blogs = Blog.objects.filter(author__username='Editor-one', status=Blog.Status.PUBLISHED).order_by('-created_at')[:2]
     manager_blogs = Blog.objects.filter(author__username='Manager-two', status=Blog.Status.PUBLISHED).order_by('-created_at')[:2]

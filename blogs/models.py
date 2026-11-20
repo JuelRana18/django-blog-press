@@ -2,6 +2,8 @@ from django.db import models
 import math
 from django.utils.html import strip_tags
 from django.contrib.auth.models import User
+from django.utils.text import slugify
+import uuid
 
 # Create your models here.
 class Category(models.Model):
@@ -39,13 +41,22 @@ class Blog(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
 
+    def save(self, *args, **kwargs):
+        is_new = self.pk is None
+        if  not self.slug:
+            # at first make a temporary unique slug and save after saving it make post.id
+            super().save(*args, **kwargs)
+            self.slug = f"{slugify(self.title, allow_unicode=True)}-{self.pk}"
+            kwargs['force_insert'] = False # second does not give the error
+        super().save(*args, **kwargs)
+
+
     @property
     def read_time(self):
-        # HTML ট্যাগ থাকলে তা বাদ দিয়ে শুধু মূল লেখা নেওয়া হচ্ছে
         plain_text = strip_tags(self.blog_body)
-        # মোট শব্দসংখ্যা গণনা
+        
         word_count = len(plain_text.split())
-        # প্রতি মিনিটে ২০০ শব্দ হিসেবে সময় বের করা (কমপক্ষে ১ মিনিট দেখাবে)
+        
         minutes = math.ceil(word_count / 200)
         return max(1, minutes)
 
