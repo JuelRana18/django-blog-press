@@ -2,8 +2,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from blogs.models import Blog, Category
 from django.contrib.auth.decorators import login_required
-from .forms import BlogPostForm,CategoryForms
+from .forms import BlogPostForm,CategoryForms, UserAddForms, UserEditForm
 from django.template.defaultfilters import slugify
+from django.contrib.auth.models import User
 
 # Create your views here.
 @login_required(login_url='login')
@@ -106,6 +107,51 @@ def delete_post(request, pk):
     post = get_object_or_404(Blog, pk=pk)
     post.delete()
     return redirect('posts')
+
+
+# Users
+def users(request):
+    users = User.objects.all()
+
+    context = {
+        'users' : users,
+    }
+    return render(request, 'dashboards/users/users.html', context)
+
+def add_users(request):
+    if request.method == 'POST':
+        form = UserAddForms(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('users')
+    else:
+        form = UserAddForms()
+
+    context = {
+        'form': form,
+    }
+    return render(request, 'dashboards/users/add_users.html', context)
+
+def edit_users(request, pk):
+    user = get_object_or_404(User, pk=pk)
+    if request.method == 'POST':
+        form = UserEditForm( request.POST, instance=user)
+        if form.is_valid():
+            form.save()
+            return redirect('users')
+    else:
+        form = UserEditForm(instance=user)
+
+    context = {
+        'user' : user,
+        'form' : form,
+    }
+    return render(request, 'dashboards/users/edit_users.html', context)
+
+def delete_users(request, pk):
+    user = get_object_or_404(User, pk=pk) 
+    user.delete()
+    return redirect('users')
 
 
 

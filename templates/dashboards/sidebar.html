@@ -9,10 +9,18 @@
             <div class="nav flex-column nav-pills bg-light" aria-orientation="vertical">
               <a href="{% url 'dashboards' %}"
                 class="nav-link text-danger {% if '/dashboards/' == request.path %}text-white bg-danger{% endif %}"><b>Dashboard</b></a>
+
+              {% if perms.auth.view_user %}
+              <a href="{% url 'users' %}"
+                class="nav-link text-danger {% if '/users/' in request.path %}text-white bg-danger{% endif %}"><b>Users</b></a>
+              {% endif %}
+
               <a href="{% url 'categories' %}"
                 class="nav-link text-danger {% if '/categories/' in request.path %}text-white bg-danger{% endif %}"><b>Categories</b></a>
+
               <a href="{% url 'posts' %}"
                 class="nav-link text-danger {% if '/posts/' in request.path %}text-white bg-danger{% endif %}"><b>Posts</b></a>
+
               <a href="{% url 'logout' %}" class="nav-link text-danger "><b>Logout</b></a>
             </div>
 

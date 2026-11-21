@@ -35,7 +35,8 @@
           <td>{{post.category }}</td>
           <td>{{post.author }}</td>
           <td>{{post.status }}</td>
-          <td>{{post.is_featured }}</td>
+          <td class="text-center">{% if post.is_featured %}<i class="fa-solid fa-check text-success"></i>
+            {% else %}<i class="fa-solid fa-times text-danger"></i>{% endif %}</td>
 
           <td>
             <a href="{% url 'edit_post' post.id %}">
