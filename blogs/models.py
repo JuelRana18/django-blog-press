@@ -37,8 +37,14 @@ class Blog(models.Model):
     status = models.CharField(max_length=15, choices=Status.choices, default=Status.DRAFT)
     is_featured = models.BooleanField(default=False)
     is_breaking = models.BooleanField(default=False)
+    likes = models.ManyToManyField(User, related_name='blog_likes', blank=True)
+    like_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+    def total_likes(self):
+        return self.likes.count()
 
 
     def save(self, *args, **kwargs):
@@ -89,5 +95,22 @@ class social_media(models.Model):
 
     def __str__(self):
         return self.platform_name
+
+
+class Comment(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    blog = models.ForeignKey(Blog, on_delete=models.CASCADE, related_name='comments')
+    parent = models.ForeignKey('self', null=True, blank=True, on_delete=models.CASCADE, related_name='replies')
+    comment = models.TextField(max_length=500)
+    is_approved = models.BooleanField(default=True) # if  True it does not make problem.when i don't use it.
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.comment
+
 
 

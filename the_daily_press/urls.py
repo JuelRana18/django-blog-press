@@ -25,7 +25,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('category/', include('blogs.urls')),
-    path('blogs/<slug:slug>/', BlogsView.blogs, name='blogs'),
+    path('blogs/<slug:slug>/', BlogsView.single_blogs, name='single_blogs'),
     #blogs endpoint
     path('blog/search/', BlogsView.search, name='search'),
     path('register/', views.register, name='register'),

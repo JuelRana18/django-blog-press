@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Blog, About, social_media
+from .models import Category, Blog, About, social_media, Comment
 
 # Register your models here.
 class BlogAdmin(admin.ModelAdmin):
@@ -21,3 +21,4 @@ admin.site.register(Blog, BlogAdmin)
 
 admin.site.register(About, AboutAdmin)
 admin.site.register(social_media)
+admin.site.register(Comment)

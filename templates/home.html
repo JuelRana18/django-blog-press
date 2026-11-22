@@ -11,7 +11,7 @@
         <div class="section-kicker mb-2">Top story · {{Fpost.category}}</div>
         <img class="hero-img" src="{{ Fpost.featured_image.url }}" alt="{{Fpost.title}}">
         <div class="hero-copy">
-          <h1 class="hero-title"><a href="{% url 'blogs' Fpost.slug %}">{{ Fpost.title }}</a>
+          <h1 class="hero-title"><a href="{% url 'single_blogs' Fpost.slug %}">{{ Fpost.title }}</a>
           </h1>
           <p class="summary mt-3">{{ Fpost.short_description | truncatewords:30 }}</p>
           <div class="byline">By <b class="text-danger">{{ Fpost.author }}</b>
@@ -33,7 +33,7 @@
           <img src="{{ allFpost.featured_image.url }}" alt="{{ allFpost.title }}">
           <div>
             <div class="section-kicker">{{ allFpost.category}}</div>
-            <h3><a href="{% url 'blogs' allFpost.slug %}">{{ allFpost.title }}</a></h3>
+            <h3><a href="{% url 'single_blogs' allFpost.slug %}">{{ allFpost.title }}</a></h3>
             <p class="summary mt-3">{{ allFpost.short_description | truncatewords:10 }}</p>
             <div class="byline">By <b class="text-danger">{{allFpost.author}}</b>
               | {{allFpost.created_at | timesince}}ago · {{ allFpost.read_time }} minutes read.
@@ -59,7 +59,7 @@
           <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
           <div class="card-body">
             <div class="category-label">{{ post.category }}</div>
-            <h3><a href="{% url 'blogs' post.slug %}">{{ post.title }}</a></h3>
+            <h3><a href="{% url 'single_blogs' post.slug %}">{{ post.title }}</a></h3>
             <p>{{ post.short_description | truncatewords:30 }}</p>
             <div class="byline">By <b class="text-danger">{{post.author}}</b> | {{ post.created_at | timesince}} ago ·
               {{ post.read_time }}
@@ -83,7 +83,7 @@
           <article class="news-card"><img src="{{ep.featured_image.url}}" alt="{{ep.title}}">
             <div class="card-body">
               <div class="category-label">{{ep.category}}</div>
-              <h3><a href="{% url 'blogs' ep.slug %}">{{ep.title}}</a></h3>
+              <h3><a href="{% url 'single_blogs' ep.slug %}">{{ep.title}}</a></h3>
               <p>{{ ep.short_description | truncatewords:30 }}</p>
               <div class="byline">By <b class="text-danger">{{ep.author}}</b> | {{ep.created_at | timesince}} ago ·
                 {{ep.read_time}} minutes
@@ -104,7 +104,7 @@
           <article class="news-card"><img src="{{mp.featured_image.url}}" alt="{{mp.title}}">
             <div class="card-body">
               <div class="category-label">{{mp.category}}</div>
-              <h3><a href="{% url 'blogs' mp.slug %}">{{mp.title}}</a></h3>
+              <h3><a href="{% url 'single_blogs' mp.slug %}">{{mp.title}}</a></h3>
               <p>{{ mp.short_description | truncatewords:30 }}</p>
               <div class="byline">By <b class="text-danger">{{mp.author}}</b> | {{mp.created_at | timesince}} ago ·
                 {{mp.read_time}} minutes read
@@ -165,7 +165,7 @@
         <article class="news-card"><img src="{{ bn.featured_image.url }}" alt="{{ bn.title }}">
           <div class="card-body">
             <div class="category-label">{{bn.category}}</div>
-            <h3><a href="{% url 'blogs' bn.slug %}">{{ bn.title }}</a></h3>
+            <h3><a href="{% url 'single_blogs' bn.slug %}">{{ bn.title }}</a></h3>
             <p>{{ bn.short_description | truncatewords:30 }}</p>
             <div class="byline">By <b class="text-danger">{{bn.author}}</b> | {{bn.created_at | timesince}} ago ·
               {{bn.read_time}} minutes read
