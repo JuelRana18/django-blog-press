@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Blog, About, social_media, Comment
+from .models import Category, Blog, About, social_media, Comment, Newsletter
 
 # Register your models here.
 class BlogAdmin(admin.ModelAdmin):
@@ -16,9 +16,16 @@ class AboutAdmin(admin.ModelAdmin):
             return True
         return False
 
+
+class NewsletterAdmin(admin.ModelAdmin):
+    list_display = ('email', 'is_active', 'subscribed_at')
+    list_filter = ('is_active', 'subscribed_at')
+    search_fields = ('email',)
+
 admin.site.register(Category)
 admin.site.register(Blog, BlogAdmin)
 
 admin.site.register(About, AboutAdmin)
 admin.site.register(social_media)
 admin.site.register(Comment)
+admin.site.register(Newsletter, NewsletterAdmin)

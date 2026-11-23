@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load crispy_forms_tags %}
 
 {% block content %}
 <main class="container">
@@ -137,12 +138,12 @@
 
       <!-- Newsletter -->
       <div class="newsletter">
-        <div class="section-kicker mb-2">The Daily Brief</div>
+        <div class="section-kicker mb-2">The Daily Press</div>
         <h2>News worth knowing, delivered.</h2>
         <p>Get the day's top stories and essential perspectives in your inbox.</p>
-        <form id="newsletter-form" action="#" method="get">
-          <label class="visually-hidden" for="email">Email address</label>
-          <input class="form-control mb-2" id="email" type="email" placeholder="Your email address">
+        <form action="{% url 'newsletter_subscribe' %}" method="POST">
+          {% csrf_token %}
+          {{ nlform | crispy }}
           <button class="btn btn-danger w-100" type="submit">Sign me up</button>
           <p id="newsletter-message" class="small mt-2 mb-0" aria-live="polite"></p>
         </form>

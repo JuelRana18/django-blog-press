@@ -7,17 +7,28 @@
             <h3 class="text-center bg-danger mb-4 fw-bold p-2 rounded-1 text-white">Your dashboad</h3>
 
             <div class="nav flex-column nav-pills bg-light" aria-orientation="vertical">
+              <!-- Dashbord -->
               <a href="{% url 'dashboards' %}"
                 class="nav-link text-danger {% if '/dashboards/' == request.path %}text-white bg-danger{% endif %}"><b>Dashboard</b></a>
 
+              <!-- Users -->
               {% if perms.auth.view_user %}
               <a href="{% url 'users' %}"
                 class="nav-link text-danger {% if '/users/' in request.path %}text-white bg-danger{% endif %}"><b>Users</b></a>
               {% endif %}
 
+              <!-- News letter subcriber -->
+              {% if perms.auth.view_user %}
+              <a href="{% url 'newsletters' %}" class="nav-link text-danger 
+                  {% if '/newsletters/' in request.path %}text-white bg-danger{% endif %}">
+                <b>Subcribers</b></a>
+              {% endif %}
+
+              <!-- Categories -->
               <a href="{% url 'categories' %}"
                 class="nav-link text-danger {% if '/categories/' in request.path %}text-white bg-danger{% endif %}"><b>Categories</b></a>
 
+              <!-- Posts -->
               <a href="{% url 'posts' %}"
                 class="nav-link text-danger {% if '/posts/' in request.path %}text-white bg-danger{% endif %}"><b>Posts</b></a>
 

@@ -4,4 +4,5 @@ from . import views
 urlpatterns = [
     path('<int:category_id>/', views.posts_by_category, name='posts_by_category'),
     path('blog/like/<int:pk>', views.like_blog, name='like_blog'),
+    path('newsletter/subscribe/', views.newsletter_subscribe, name='newsletter_subscribe'),
 ]

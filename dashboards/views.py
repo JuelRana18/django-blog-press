@@ -1,20 +1,21 @@
 from django.shortcuts import get_object_or_404, redirect, render
-
-from blogs.models import Blog, Category
-from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
+from blogs.models import Blog, Category, Newsletter
 from .forms import BlogPostForm,CategoryForms, UserAddForms, UserEditForm
-from django.template.defaultfilters import slugify
+from blogs.forms import NewsletterForm
 from django.contrib.auth.models import User
 
 # Create your views here.
-@login_required(login_url='login')
+@staff_member_required(login_url='login')
 def dashboards(request):
     all_posts = Blog.objects.all().count()
     all_categries = Category.objects.all().count()
+    subcribers_count = Newsletter.objects.all().count()
 
     context ={
         'all_posts' : all_posts,
         'all_categries': all_categries,
+        'subcribers_count' : subcribers_count,
     }
     return render(request, 'dashboards/dashboard.html', context)
 
@@ -154,4 +155,44 @@ def delete_users(request, pk):
     return redirect('users')
 
 
+# newsletters
+def newsletters(request):
+    subcribers = Newsletter.objects.all().order_by('updated_at')
+    
+    context = {
+        'subcribers' : subcribers,
+    }
+    return render(request, 'dashboards/newsletters/newsletters.html', context)
 
+def add_subscriber(request):
+    if request.method == 'POST':
+        nlform = NewsletterForm(request.POST)
+        if nlform.is_valid():
+            nlform.save()
+            return redirect('newsletters')
+    else:
+        nlform = NewsletterForm()
+    context = {
+        'nlform': nlform,
+    }
+    return render(request, 'dashboards/newsletters/add_subscriber.html', context)
+
+def edit_subscriber(request, pk):
+    subscriber = get_object_or_404(Newsletter, pk=pk)
+    if request.method == 'POST':
+        nlform = NewsletterForm(request.POST, instance=subscriber)
+        if nlform.is_valid():
+            nlform.save()
+            return redirect('newsletters')
+    else:
+        nlform = NewsletterForm(instance=subscriber)
+    context = {
+        'nlform': nlform,
+        'subscriber': subscriber,
+        }
+    return render(request, 'dashboards/newsletters/edit_subscriber.html', context)
+
+def delete_subscriber(request, pk):
+    subscriber = get_object_or_404(Newsletter, pk=pk)
+    subscriber.delete()
+    return redirect('newsletters')

@@ -1,9 +1,9 @@
 from django.shortcuts import get_object_or_404, render, redirect
 from django.http import HttpResponseRedirect
 from django.db.models import Q
-from blogs.models import Blog, Category, Comment
-from django.contrib.auth.decorators import login_required
-from .models import Blog
+from .models import Blog, Category, Comment, Newsletter
+from django.contrib import messages
+
 
 
 
@@ -88,3 +88,25 @@ def like_blog(request, pk):
     request.session['liked_blogs'] = liked_blogs # Upadate the session.
 
     return redirect('single_blogs', slug=blog.slug)
+
+
+def newsletter_subscribe(request):
+    if request.method == 'POST':
+
+        email = request.POST.get('email')
+
+        if email:
+            newsletter, created = Newsletter.objects.get_or_create( email=email)
+
+            if created:
+                messages.success(request, 'Successfully subscribed!')
+
+            elif not newsletter.is_active:
+                newsletter.is_active = True
+                newsletter.save()
+                messages.success(request, 'Subscription activated!')
+
+            else:
+                messages.warning(request, 'Already subscribed!')
+
+    return redirect(request.META.get('HTTP_REFERER', '/'))

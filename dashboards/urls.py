@@ -17,4 +17,9 @@ urlpatterns = [
     path('users/add/', views.add_users, name='add_users'),
     path('users/edit/<int:pk>/', views.edit_users, name='edit_users'),
     path('users/delete/<int:pk>/', views.delete_users, name='delete_users'),
+    # Newsletter
+    path('newsletters/', views.newsletters, name='newsletters'),
+    path('newsletters/add/', views.add_subscriber, name='add_subscriber'),
+    path('newsletters/edit/<int:pk>/', views.edit_subscriber, name='edit_subscriber'),
+    path('newsletters/delete/<int:pk>/', views.delete_subscriber, name='delete_subscriber'),
 ]

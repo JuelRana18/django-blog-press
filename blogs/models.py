@@ -114,4 +114,21 @@ class Comment(models.Model):
         return self.comment
 
 
+from django.db import models
+
+class Newsletter(models.Model):
+    email = models.EmailField(unique=True)
+    is_active = models.BooleanField(default=True)
+    subscribed_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.email
+
+    class Meta:
+        verbose_name = "News letter"
+        verbose_name_plural = "News letters"
+        ordering = ['-subscribed_at']
+
+
 

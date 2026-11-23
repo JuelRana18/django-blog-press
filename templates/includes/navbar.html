@@ -1,41 +1,67 @@
-<div class="site-shell ">
-  <div class="position-sticky">
-    <div class="row  mx-auto">
-      <div class="container bg-danger bg-opacity-10 d-flex justify-content-between py-2">
-        <span>Monday, November 9, 2026</span>
-        <span>Independent journalism. Clear perspectives.</span>
+<div class="site-shell">
+
+  <div class="sticky-top bg-white shadow-sm z-3">
+
+    <!-- Top Date & Tagline Bar -->
+    <div class="bg-danger bg-opacity-10 py-1 border-bottom">
+      <div class="container d-flex justify-content-between align-items-center small">
+        <span class="text-danger">{% now "l, F d, Y" %}</span>
+        <span class="d-none d-sm-inline text-danger">Independent journalism. Clear perspectives.</span>
       </div>
     </div>
 
-    <div class="mx-auto row  align-items-center justify-content-between py-4 ">
-      <header class=" col-md-5">
-        <a class="brand" href="{% url 'home' %}">THE DAILY <span>PRESS</span></a>
-        <div class="tagline">Truth. Context. Perspective.</div>
-      </header>
+    <!-- Main Header: Logo, Search & Buttons  -->
+    <div class="container">
+      <div class="row align-items-center justify-content-between py-3 gy-2">
 
-      <div class="col-md-4 ">
-        <form action="{% url 'search' %}" method="GET" class="d-flex" role="search">
-          <input class="form-control me-2" type="text" name="keyword" placeholder="Search by keyword... "
-            aria-label="Search" />
-          <button class=" btn btn-outline-danger" type="submit">Search</button>
-        </form>
-      </div>
-      <div class="col-md-3 text-end ">
-        {% if not user.is_authenticated %}
-        <a href="{% url 'register' %}" class="btn btn-danger"> Register</a>
-        <a href="{% url 'login' %}" class="btn btn-success"> Login</a>
-        {% else %}
-        <b class="text-danger"><a href="{% url 'dashboards' %}">Dashboard</a></b>
-        <span><a href="{% url 'logout' %}"><b>Logout?</b></a></span>
-        {% endif %}
+        <!-- Logo -->
+        <header class="col-md-5">
+          <a class="brand text-decoration-none" href="{% url 'home' %}">THE DAILY <span>PRESS</span></a>
+          <div class="tagline">Truth. Context. Perspective.</div>
+        </header>
+
+        <!-- Search -->
+        <div class="col-md-4">
+          <form action="{% url 'search' %}" method="GET" class="d-flex" role="search">
+            <input class="form-control form-control-sm me-2" type="text" name="keyword"
+              placeholder="Search by keyword..." aria-label="Search" />
+            <button class="btn btn-outline-danger btn-sm px-3" type="submit">Search</button>
+          </form>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-md-3 text-md-end">
+          {% if not user.is_authenticated %}
+          <a href="{% url 'register' %}" class="btn btn-danger btn-sm px-3">Register</a>
+          <a href="{% url 'login' %}" class="btn btn-success btn-sm px-3">Login</a>
+          {% else %}
+          {% if user.is_staff or user.is_superuser %}
+          <b class="text-danger me-2 small">
+            <a href="{% url 'dashboards' %}" class="text-danger text-decoration-none">{{ user }}'s Dashboard</a>
+          </b>
+          {% else %}
+          <b class="text-dark me-2 small"><a href="">{{ user }}</a></b>
+          {% endif %}
+
+          <b class="small"><a href="{% url 'logout' %}" class="text-secondary text-decoration-none">Logout?</a></b>
+          {% endif %}
+        </div>
+
       </div>
     </div>
 
-    <div class="nav-wrap">
-      <nav class="main-nav container d-flex justify-content-between" aria-label="Main navigation">
+    <!-- Categories Menubar -->
+    <div class="nav-wrap border-top">
+      <nav class="main-nav container d-flex justify-content-between py-2 overflow-auto gap-3"
+        aria-label="Main navigation">
         {% for category in categories %}
-        <a href="{% url 'posts_by_category' category.id %}" class="text-dark">{{category.category_name}}</a>
+        {% url 'posts_by_category' category.id as cat_url %}
+        <a href="{{ cat_url }}"
+          class="text-decoration-none text-nowrap small pb-1 {% if request.path == cat_url %}text-danger fw-bold border-bottom border-danger border-3{% else %}text-dark{% endif %}">
+          {{ category.category_name }}
+        </a>
         {% endfor %}
       </nav>
     </div>
+
   </div>
