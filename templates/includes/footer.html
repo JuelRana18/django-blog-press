@@ -1,52 +1,78 @@
-<footer class="footer">
+<footer class="footer bg-dark text-light pt-5 pb-4 mt-5 border-top border-danger border-3">
   <div class="container">
-    <div class="row gy-4 align-items-start">
+    <div class="row gy-4 justify-content-between">
 
-      <!-- ১ম ভাগ: লোগো ও ট্যাগলাইন -->
-      <div class="col-md-3">
-        <div class="footer-brand text-danger">
-          <a href="{% url 'home' %}">THE DAILY PRESS</a>
-        </div>
-        <small class="d-block mt-1">Independent journalism. Clear perspectives.</small>
+      <!-- Logo and tagline-->
+      <div class="col-lg-3 col-md-6">
+        <a href="{% url 'home' %}" class="text-decoration-none">
+          <h4 class="fw-bold text-danger tracking-wide mb-2" style="letter-spacing: 1px;">
+            THE DAILY PRESS
+          </h4>
+        </a>
+        <p class="small text-secondary mb-3">
+          Independent journalism. Clear perspectives. Delivering trusted news and in-depth stories every day.
+        </p>
       </div>
 
       <!--  About Us -->
-
-      <div class="col-md-4">
-        <h6 class="text-danger text-uppercase fw-bold mb-2">{{about.about_heading}}</h6>
-        <p class="small text-secondary mb-0">{{about.about_body}}</p>
+      <div class="col-lg-4 col-md-6">
+        <h6 class="text-uppercase fw-bold text-white mb-3 border-start border-danger border-3 ps-2">
+          {{ about.about_heading|default:"About Us" }}
+        </h6>
+        <p class="small text-secondary lh-lg mb-0">
+          {{ about.about_body }}
+        </p>
       </div>
 
       <!--  Social Links -->
       {% if social_links %}
-      <div class="col-md-2 text-md-start footer-links">
-        <h6 class="text-danger text-uppercase fw-bold mb-2">Follow Us</h6>
-        <div d-flex flex-column gap-2>
-          <div class="d-flex flex-column gap-2">
-            {% for link in social_links %}
-            <a href="{{ link.platform_link }}" target="_blank">{{ link.platform_name }}</a>
-            {% endfor %}
-          </div>
-        </div>
+      <div class="col-lg-2 col-md-6">
+        <h6 class="text-uppercase fw-bold text-white mb-3 border-start border-danger border-3 ps-2">
+          Follow Us
+        </h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+          {% for link in social_links %}
+          <li>
+            <a href="{{ link.platform_link }}" target="_blank"
+              class="footer-link text-secondary text-decoration-none small d-inline-flex align-items-center">
+              <i class="fa-solid fa-angle-right text-danger me-2"></i> {{ link.platform_name }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
       {% endif %}
 
-      <!--  Subscribe -->
-      <div class="col-md-3 text-md-start">
-        <h6 class="text-danger text-uppercase fw-bold mb-3">Subscribe</h6>
-        <form class="d-flex gap-2" action="#">
-          <input type="email" class="form-control form-control-sm" placeholder="Email" aria-label="Email">
-          <button class="btn btn-danger btn-sm" type="submit">Submit</button>
+      <!-- Subscribe -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="text-uppercase fw-bold text-white mb-3 border-start border-danger border-3 ps-2">
+          Newsletter
+        </h6>
+        <p class="small text-secondary mb-3">
+          Get the latest headlines delivered straight to your inbox.
+        </p>
+        <form action="#" method="POST">
+          {% csrf_token %}
+          <div class="input-group input-group-sm">
+            <input type="email" name="email" class="form-control bg-dark text-light border-secondary shadow-none"
+              placeholder="Your email address" aria-label="Email" required>
+            <button class="btn btn-danger px-3 fw-semibold" type="submit">Subscribe</button>
+          </div>
         </form>
       </div>
+
     </div>
 
-    <hr class="border-secondary my-4">
+    <hr class="border-secondary opacity-25 my-4">
 
-    <div class="container d-flex justify-content-center">
-      <small class="text-center">
-        © 2026 The Daily Press. All rights reserved. Developed by <a href="#" class="text-danger">Juel Rana</a>
-      </small>
+    <!-- Copyright-->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+      <div class="mb-2 mb-md-0">
+        © 2026 <span class="text-white fw-semibold">The Daily Press</span>. All rights reserved.
+      </div>
+      <div>
+        Developed by <a href="#" class="text-danger text-decoration-none fw-semibold hover-underline">Juel Rana</a>
+      </div>
     </div>
   </div>
 </footer>

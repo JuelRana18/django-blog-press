@@ -118,27 +118,24 @@
         {% endif %}
       </div>
     </div>
+
+    <!-- Sidebar post -->
     <aside class="col-lg-4">
+      <!-- Most readed -->
       <div class="section-heading" id="opinion">
         <h2>Most Read</h2>
       </div>
+      {% for mrpost in most_read_posts %}
       <div class="numbered-story">
-        <div class="number">01</div>
-        <h3><a href="#">Five stories that explain the issues shaping this week</a></h3>
+        <div class="number text-danger text-opacity-50">{{forloop.counter}}</div>
+        <h3><a href="{% url 'single_blogs' mrpost.slug %}">{{mrpost.title}}</a></h3>
       </div>
-      <div class="numbered-story">
-        <div class="number">02</div>
-        <h3><a href="#">Why local communities are rethinking public spaces</a></h3>
-      </div>
-      <div class="numbered-story">
-        <div class="number">03</div>
-        <h3><a href="#">The essential guide to making sense of the latest tech</a></h3>
-      </div>
-      <div class="numbered-story">
-        <div class="number">04</div>
-        <h3><a href="#">Young athletes making their mark on the big stage</a></h3>
-      </div>
+      {%endfor %}
+
+      <!-- Advertisement -->
       <div class="ad-box my-4" style="min-height:250px">Advertisement</div>
+
+      <!-- Newsletter -->
       <div class="newsletter">
         <div class="section-kicker mb-2">The Daily Brief</div>
         <h2>News worth knowing, delivered.</h2>
@@ -149,8 +146,6 @@
           <button class="btn btn-danger w-100" type="submit">Sign me up</button>
           <p id="newsletter-message" class="small mt-2 mb-0" aria-live="polite"></p>
         </form>
-        <small class="d-block mt-2 text-secondary">Demo form — connect a newsletter service to collect
-          subscriptions.</small>
       </div>
     </aside>
   </section>
@@ -178,11 +173,5 @@
   </section>
 </main>
 
-
-</div>
-<script src="{% static 'script.js' %}"></script>
-</body>
-
-</html>
 
 {% endblock %}

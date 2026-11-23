@@ -13,6 +13,8 @@ def home(request):
     editor_blogs = Blog.objects.filter(author__username='Editor1', status=Blog.Status.PUBLISHED).order_by('-created_at')[:2]
     manager_blogs = Blog.objects.filter(author__username='Manager2', status=Blog.Status.PUBLISHED).order_by('-created_at')[:2]
     breakin_news = Blog.objects.filter(is_breaking=True, status=Blog.Status.PUBLISHED).order_by('-created_at')[:3]
+    most_read_posts = Blog.objects.filter(status=Blog.Status.PUBLISHED).order_by('view_count')[:5] 
+
 
 
     context = {
@@ -21,6 +23,7 @@ def home(request):
         'editor_blogs': editor_blogs,
         'manager_blogs': manager_blogs,
         'breakin_news': breakin_news,
+        'most_read_posts': most_read_posts,
     }
     return render(request, 'home.html', context)
 

@@ -39,6 +39,7 @@ class Blog(models.Model):
     is_breaking = models.BooleanField(default=False)
     likes = models.ManyToManyField(User, related_name='blog_likes', blank=True)
     like_count = models.PositiveIntegerField(default=0)
+    view_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
