@@ -180,14 +180,13 @@ def add_subscriber(request):
 def edit_subscriber(request, pk):
     subscriber = get_object_or_404(Newsletter, pk=pk)
     if request.method == 'POST':
-        nlform = NewsletterForm(request.POST, instance=subscriber)
-        if nlform.is_valid():
-            nlform.save()
-            return redirect('newsletters')
-    else:
-        nlform = NewsletterForm(instance=subscriber)
+        subscriber.email = request.POST.get('email')
+        subscriber.is_active = request.POST.get('is_active') == 'on'
+
+        subscriber.save()
+
+        return redirect('newsletters')
     context = {
-        'nlform': nlform,
         'subscriber': subscriber,
         }
     return render(request, 'dashboards/newsletters/edit_subscriber.html', context)

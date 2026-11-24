@@ -15,10 +15,13 @@
       <div class="row align-items-center justify-content-between py-3 gy-2">
 
         <!-- Logo -->
-        <header class="col-md-5">
-          <a class="brand text-decoration-none" href="{% url 'home' %}">THE DAILY <span>PRESS</span></a>
-          <div class="tagline">Truth. Context. Perspective.</div>
-        </header>
+        <div class="col-md-5">
+          <h1 class=" display-5 fw-bold  " style="margin-bottom: -12px;"><a class=" text-decoration-none"
+              href="{% url 'home' %}">THE DAILY
+              <span class="text-danger">PRESS</span></a>
+          </h1>
+          <span class="text-danger text-center">Truth. Context. Perspective.</span>
+        </div>
 
         <!-- Search -->
         <div class="col-md-4">
@@ -51,8 +54,8 @@
     </div>
 
     <!-- Categories Menubar -->
-    <div class="nav-wrap border-top">
-      <nav class="main-nav container d-flex justify-content-between py-2 overflow-auto gap-3"
+    <div class="nav-wrap border-top  bg-danger bg-opacity-10">
+      <nav class="main-nav container d-flex justify-content-between py-2 overflow-auto gap-2"
         aria-label="Main navigation">
         {% for category in categories %}
         {% url 'posts_by_category' category.id as cat_url %}

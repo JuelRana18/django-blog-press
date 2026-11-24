@@ -6,16 +6,14 @@
   <div class="border-bottom pb-2 mb-4">
     <h3 class="text-uppercase text-danger fw-bold">Search by word - {{ keyword }}</h3>
   </div>
-  <!-- পোস্টের গ্রিড লেআউট -->
   <div class="row">
     {% if blogs %}
     {% for i in blogs %}
     <div class="col-md-6 col-lg-4 mb-4">
       <div class="card h-100 shadow-sm border-0">
-        <!-- পোস্টের ছবি (যদি থাকে) -->
         {% if post.featured_image.url %}
-        <img src="{{ i.featured_image.url }}" class="card-img-top" alt="{{ i.title }}"
-          style="height: 200px; object-fit: cover;">
+        <img src="{{ i.featured_image.url }}" class="card-img-top img-fluid" alt="{{ i.title }}"
+          style="height: 200px; object-fit: cover;" loading="lazy" decoding="async">
         {% endif %}
 
         <div class="card-body d-flex flex-column">
@@ -36,7 +34,6 @@
     </div>
     {% endfor %}
     {% else %}
-    <!-- কোনো পোস্ট না থাকলে এই মেসেজ দেখাবে -->
     <div class="col-12">
       <div class="alert alert-info text-center" role="alert">
         <h4>Post does not found</h4>

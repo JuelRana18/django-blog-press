@@ -7,7 +7,7 @@
       <div class="col-lg-3 col-md-6">
         <a href="{% url 'home' %}" class="text-decoration-none">
           <h4 class="fw-bold text-danger tracking-wide mb-2" style="letter-spacing: 1px;">
-            THE DAILY PRESS
+            THE DAILY <span class="text-white">PRESS</span>
           </h4>
         </a>
         <p class="small text-secondary mb-3">
@@ -20,7 +20,7 @@
         <h6 class="text-uppercase fw-bold text-white mb-3 border-start border-danger border-3 ps-2">
           {{ about.about_heading|default:"About Us" }}
         </h6>
-        <p class="small text-secondary lh-lg mb-0">
+        <p class="small text-secondary lh-md mb-0">
           {{ about.about_body }}
         </p>
       </div>
@@ -52,6 +52,15 @@
         <p class="small text-secondary mb-3">
           Get the latest headlines delivered straight to your inbox.
         </p>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
         <form action="{% url 'newsletter_subscribe' %}" method="POST">
           {% csrf_token %}
           <div class="input-group input-group-sm">

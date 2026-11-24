@@ -92,21 +92,18 @@ def like_blog(request, pk):
 
 def newsletter_subscribe(request):
     if request.method == 'POST':
-
         email = request.POST.get('email')
-
         if email:
-            newsletter, created = Newsletter.objects.get_or_create( email=email)
-
+            newsletter, created = Newsletter.objects.get_or_create(email=email)
             if created:
-                messages.success(request, 'Successfully subscribed!')
-
+                messages.success( request,'Successfully subscribed!')
             elif not newsletter.is_active:
                 newsletter.is_active = True
                 newsletter.save()
-                messages.success(request, 'Subscription activated!')
-
+                messages.success(request,'Subscription activated!')
             else:
-                messages.warning(request, 'Already subscribed!')
+                messages.warning( request,'Already subscribed!')
+        else:
+            messages.error(request, 'Please enter your email.')
 
     return redirect(request.META.get('HTTP_REFERER', '/'))

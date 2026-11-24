@@ -22,14 +22,18 @@
               </h3>
 
               <!-- Registration Form -->
-              <form action="{% url 'edit_subscriber' subscriber.id %}" method="POST" enctype="multipart/form-data">
+              <form method="POST">
                 {% csrf_token %}
-
-                {{ nlform | crispy }}
-                <!-- Submit Button -->
-                <div class="text-center">
-                  <button type="submit" class="btn btn-danger btn-md text-capitalize">Edit subscriber now</button>
+                <div class="mb-3">
+                  <label>Email Address</label>
+                  <input type="email" name="email" class="form-control" value="{{ subscriber.email }}" required>
                 </div>
+                <div class="form-check mb-3">
+                  <input type="checkbox" name="is_active" class="form-check-input" {% if subscriber.is_active %}checked
+                    {% else %}unckecked {%endif %}>
+                  <label class="form-check-label"> Active Subscriber</label>
+                </div>
+                <button type="submit" class="btn btn-danger text-center">Update Subscriber</button>
               </form>
             </div>
           </div>

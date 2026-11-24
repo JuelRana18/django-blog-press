@@ -45,7 +45,8 @@
       {% if single_blog.featured_image %}
       <figure class="figure w-100 mb-4">
         <img src="{{ single_blog.featured_image.url }}" class="figure-img img-fluid rounded shadow-sm w-100"
-          alt="{{ single_blog.title }}" style="max-height: 450px; object-fit: cover;">
+          alt="{{ single_blog.title }}" style="max-height: 450px; object-fit: cover;" loading="eager"
+          fetchpriority="high">
       </figure>
       {% endif %}
 
@@ -58,7 +59,6 @@
         <!-- Comment  -->
         <div class="col-lg-8">
           <div class="d-flex justify-content-start align-items-center mb-2">
-            <!-- কমেন্ট কাউন্ট -->
             <div class="comment">
               <b class="text-danger">
                 <span><i class="fa fa-comments" aria-hidden="true"></i></span>:
@@ -144,7 +144,11 @@
           {% for comment in comments %}
           <div class="card mb-2">
             <div class="card-body">
-              <p class="card-text mb-0">By <b class="text-danger">{{comment.user}}</b> | {{ comment.comment }}
+              <p class="card-text mb-0">By
+                <b class="text-danger"> {{comment.user}}</b>
+              </p>
+              <p class="card-text mb-0">
+                <i class="fa-solid fa-pen danger text-danger"></i> {{ comment.comment }}
               </p>
               <span>
                 <small>{{comment.created_at | timesince }} ago.</small>
@@ -160,12 +164,13 @@
           <!-- comment form -->
           {% if user.is_authenticated %}
           <div class="form-group mt-4">
-            <form action="" method="POST">
+            <form method="POST">
               {% csrf_token %}
               <div class="form-group">
                 <textarea name="comment" class="form-control mb-2" placeholder="Comment here.."></textarea>
-                <input type="submit" value="Submit" class=" btn btn-danger">
+                <input type="submit" value="Comment" class=" btn btn-danger">
               </div>
+            </form>
           </div>
           {% else %}
           <div class="text-center bg-danger bg-opacity-10 p-4 rounded">
@@ -205,8 +210,8 @@
 
               <!-- Thumbnail Image -->
               {% if post.featured_image %}
-              <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="rounded me-3"
-                style="width: 75px; height: 75px; object-fit: cover;">
+              <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="rounded me-3 img-fluid"
+                style="width: 75px; height: 75px; object-fit: cover;" loading="lazy" decoding="async">
               {% endif %}
 
               <!-- Post Info -->
@@ -217,7 +222,7 @@
                   </a>
                 </h6>
                 <small class="text-muted d-block">
-                  {{ post.created_at| timesince" }} • {{ post.read_time }} min read
+                  {{ post.created_at| timesince }} • {{ post.read_time }} minutes read.
                 </small>
               </div>
             </div>
