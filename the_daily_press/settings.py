@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-#km(p0e)@xz&d57n%lmy7*)^(=*)(bc2gvma90)bnhya3&mbm5'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ['juelrana.pythonanywhere.com']
+ALLOWED_HOSTS = []
 
 
 
@@ -59,7 +59,7 @@ ROOT_URLCONF = 'the_daily_press.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['templates'],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
